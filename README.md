@@ -2,6 +2,10 @@
 
 一个基于React + TypeScript的在线钢琴游戏，支持键盘演奏、触屏操作和自动播放功能。
 
+## 🌐 在线体验
+
+**🎹 立即体验**: [https://bonana521.github.io/pianogame/](https://bonana521.github.io/pianogame/)
+
 ## ✨ 功能特点
 
 - 🎹 **虚拟钢琴键盘** - 包含白键和黑键的完整钢琴界面
