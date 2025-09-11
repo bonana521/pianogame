@@ -12,28 +12,36 @@
 }
 
 .piano-key.white {
-  background: linear-gradient(to bottom, #ffffff 0%, #f0f0f0 100%);
+  background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
   color: #333;
-  height: 200px;
-  width: 50px;
+  height: 180px;
+  width: 40px;
   z-index: 1;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .piano-key.black {
-  background: linear-gradient(to bottom, #333 0%, #000 100%);
+  background: linear-gradient(to bottom, #2d3748 0%, #1a202c 100%);
   color: #fff;
-  height: 130px;
-  width: 35px;
+  height: 120px;
+  width: 28px;
   z-index: 2;
-  margin: 0 -17.5px;
+  margin: 0 -14px;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
 .piano-key.white:hover {
-  background: linear-gradient(to bottom, #f0f0f0 0%, #e0e0e0 100%);
+  background: linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%);
+  transform: translateY(1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }
 
 .piano-key.black:hover {
-  background: linear-gradient(to bottom, #555 0%, #222 100%);
+  background: linear-gradient(to bottom, #4a5568 0%, #2d3748 100%);
+  transform: translateY(1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
 }
 
 .piano-key.active {
@@ -41,41 +49,80 @@
 }
 
 .piano-key.white.active {
-  background: linear-gradient(to bottom, #e0e0e0 0%, #d0d0d0 100%);
+  background: linear-gradient(to bottom, #e9ecef 0%, #dee2e6 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .piano-key.black.active {
-  background: linear-gradient(to bottom, #222 0%, #111 100%);
+  background: linear-gradient(to bottom, #1a202c 0%, #0d1117 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .key-label {
-  font-size: 12px;
-  font-weight: bold;
-  margin-bottom: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-family: 'Monaco', 'Menlo', monospace;
+  background: rgba(0, 0, 0, 0.1);
+  padding: 2px 4px;
+  border-radius: 4px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.piano-key.black .key-label {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
 }
 
 .note-name {
-  font-size: 10px;
-  opacity: 0.7;
+  font-size: 9px;
+  opacity: 0.8;
+  font-weight: 500;
 }
 
 @media (max-width: 768px) {
   .piano-key.white {
-    width: 40px;
-    height: 150px;
+    width: 35px;
+    height: 140px;
   }
   
   .piano-key.black {
-    width: 28px;
-    height: 100px;
-    margin: 0 -14px;
+    width: 24px;
+    height: 90px;
+    margin: 0 -12px;
   }
   
   .key-label {
-    font-size: 10px;
+    font-size: 9px;
+    padding: 1px 3px;
+    min-width: 16px;
   }
   
   .note-name {
     font-size: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .piano-key.white {
+    width: 30px;
+    height: 120px;
+  }
+  
+  .piano-key.black {
+    width: 20px;
+    height: 80px;
+    margin: 0 -10px;
+  }
+  
+  .key-label {
+    font-size: 8px;
+    padding: 1px 2px;
+    min-width: 14px;
+  }
+  
+  .note-name {
+    font-size: 7px;
   }
 }

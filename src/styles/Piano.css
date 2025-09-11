@@ -1,7 +1,7 @@
 .piano-container {
   position: relative;
   width: 100%;
-  max-width: 800px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
 }
@@ -9,10 +9,12 @@
 .piano {
   position: relative;
   display: flex;
-  background: #222;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow-x: auto;
 }
 
 .white-keys {
@@ -23,9 +25,9 @@
 
 .black-keys {
   position: absolute;
-  top: 20px;
-  left: 20px;
-  right: 20px;
+  top: 25px;
+  left: 25px;
+  right: 25px;
   display: flex;
   z-index: 2;
   pointer-events: none;
@@ -38,25 +40,57 @@
 .audio-init-prompt {
   text-align: center;
   margin-top: 20px;
-  padding: 10px;
-  background: #f0f0f0;
-  border-radius: 5px;
-  color: #666;
-  font-size: 14px;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  color: #4a5568;
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 @media (max-width: 768px) {
+  .piano-container {
+    padding: 15px;
+  }
+  
+  .piano {
+    padding: 20px;
+    border-radius: 12px;
+  }
+  
+  .black-keys {
+    top: 20px;
+    left: 20px;
+    right: 20px;
+  }
+  
+  .audio-init-prompt {
+    font-size: 0.9rem;
+    padding: 12px 20px;
+  }
+}
+
+@media (max-width: 480px) {
   .piano-container {
     padding: 10px;
   }
   
   .piano {
     padding: 15px;
+    border-radius: 8px;
   }
   
   .black-keys {
     top: 15px;
     left: 15px;
     right: 15px;
+  }
+  
+  .audio-init-prompt {
+    font-size: 0.8rem;
+    padding: 10px 16px;
   }
 }

@@ -49,58 +49,64 @@ const App: React.FC = () => {
     <div className="app">
       <header className="app-header">
         <h1>🎹 在线钢琴游戏</h1>
-        <p>使用键盘 A-K 键演奏，或点击琴键</p>
+        <p>体验钢琴演奏，支持自动演奏经典曲目</p>
       </header>
 
       <div className="controls">
-        <div className="song-selector">
-          <label htmlFor="song-select">选择歌曲：</label>
-          <select
-            id="song-select"
-            value={selectedSong?.name || ''}
-            onChange={(e) => {
-              const song = SONGS.find(s => s.name === e.target.value);
-              setSelectedSong(song || null);
-            }}
-            disabled={isPlaying}
-          >
-            <option value="">-- 选择歌曲 --</option>
-            {SONGS.map(song => (
-              <option key={song.name} value={song.name}>
-                {song.name}
-              </option>
-            ))}
-          </select>
-          
-          <button
-            onClick={handlePlaySong}
-            disabled={!selectedSong || isPlaying}
-            className="play-button"
-          >
-            ▶️ 播放
-          </button>
-          
-          <button
-            onClick={handleStopSong}
-            disabled={!isPlaying}
-            className="stop-button"
-          >
-            ⏹️ 停止
-          </button>
+        <div className="control-card">
+          <h3>🎼 自动演奏</h3>
+          <div className="song-controls">
+            <select
+              value={selectedSong?.name || ''}
+              onChange={(e) => {
+                const song = SONGS.find(s => s.name === e.target.value);
+                setSelectedSong(song || null);
+              }}
+              disabled={isPlaying}
+              className="song-select"
+            >
+              <option value="">选择歌曲...</option>
+              {SONGS.map(song => (
+                <option key={song.name} value={song.name}>
+                  {song.name}
+                </option>
+              ))}
+            </select>
+            
+            <div className="playback-controls">
+              <button
+                onClick={handlePlaySong}
+                disabled={!selectedSong || isPlaying}
+                className="play-btn"
+              >
+                ▶️ 播放
+              </button>
+              
+              <button
+                onClick={handleStopSong}
+                disabled={!isPlaying}
+                className="stop-btn"
+              >
+                ⏹️ 停止
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="volume-control">
-          <label htmlFor="volume">音量：</label>
-          <input
-            type="range"
-            id="volume"
-            min="0"
-            max="1"
-            step="0.1"
-            value={volume}
-            onChange={handleVolumeChange}
-          />
-          <span>{Math.round(volume * 100)}%</span>
+        <div className="control-card">
+          <h3>🔊 音量控制</h3>
+          <div className="volume-control">
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.1"
+              value={volume}
+              onChange={handleVolumeChange}
+              className="volume-slider"
+            />
+            <span className="volume-display">{Math.round(volume * 100)}%</span>
+          </div>
         </div>
       </div>
 
@@ -110,13 +116,38 @@ const App: React.FC = () => {
 
       <footer className="app-footer">
         <div className="instructions">
-          <h3>键盘映射：</h3>
+          <h3>🎹 键盘映射</h3>
           <div className="key-mapping">
-            {NOTES.map(note => (
-              <span key={note.key} className="key-map-item">
-                <kbd>{note.key.toUpperCase()}</kbd> = {note.name}
-              </span>
-            ))}
+            <div className="octave-section">
+              <h4>低音区 (C3-B3):</h4>
+              <div className="key-row">
+                {NOTES.filter(n => n.name.includes('3')).map(note => (
+                  <span key={note.key} className="key-map-item">
+                    <kbd>{note.key}</kbd> = {note.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="octave-section">
+              <h4>中音区 (C4-B4):</h4>
+              <div className="key-row">
+                {NOTES.filter(n => n.name.includes('4')).map(note => (
+                  <span key={note.key} className="key-map-item">
+                    <kbd>{note.key}</kbd> = {note.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="octave-section">
+              <h4>高音区 (C5-C6):</h4>
+              <div className="key-row">
+                {NOTES.filter(n => n.name.includes('5') || n.name.includes('6')).map(note => (
+                  <span key={note.key} className="key-map-item">
+                    <kbd>{note.key}</kbd> = {note.name}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </footer>

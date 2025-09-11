@@ -39,7 +39,15 @@ const PianoKey: React.FC<PianoKeyProps> = ({
       onTouchEnd={() => onTouchEnd(note)}
       data-key={note.key}
     >
-      <span className="key-label">{note.key.toUpperCase()}</span>
+      <span className="key-label">
+        {note.key === 'Enter' ? '⏎' : 
+         note.key === ';' ? ';' : 
+         note.key === "'" ? "'" : 
+         note.key === '[' ? '[' : 
+         note.key === ']' ? ']' : 
+         note.key === '\\' ? '\\' : 
+         note.key.toUpperCase()}
+      </span>
       <span className="note-name">{note.name}</span>
     </div>
   );
