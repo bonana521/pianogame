@@ -1,13 +1,195 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React + TS</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能钢琴演奏 - Piano Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            margin: 20px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .piano-icon {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .features {
+            margin: 30px 0;
+        }
+        
+        .feature {
+            margin: 10px 0;
+            font-size: 1.2rem;
+        }
+        
+        .status {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .demo-keys {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .demo-key {
+            width: 40px;
+            height: 60px;
+            background: white;
+            color: #333;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            font-size: 12px;
+        }
+        
+        .demo-key:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+        
+        .demo-key:active {
+            background: #e0e0e0;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="piano-icon">🎹</div>
+        <h1>智能钢琴演奏</h1>
+        
+        <div class="status">
+            <h2>🚀 应用正在开发中</h2>
+            <p>我们正在为您打造一个专业的钢琴演奏应用！</p>
+        </div>
+        
+        <div class="features">
+            <div class="feature">🎹 37键扩展键盘</div>
+            <div class="feature">🎵 优化钢琴音色</div>
+            <div class="feature">⌨️ 完整键盘映射</div>
+            <div class="feature">📱 完美触屏支持</div>
+            <div class="feature">🎼 8首经典曲目</div>
+            <div class="feature">🔊 精确音量控制</div>
+        </div>
+        
+        <div class="demo-keys">
+            <div class="demo-key">C</div>
+            <div class="demo-key">D</div>
+            <div class="demo-key">E</div>
+            <div class="demo-key">F</div>
+            <div class="demo-key">G</div>
+        </div>
+        
+        <p><strong>预计上线时间：</strong> 敬请期待！</p>
+        
+        <a href="https://bonana521.github.io/2048-game/games_home.html" class="back-link">
+            ← 返回游戏中心
+        </a>
+    </div>
+
+    <script>
+        // 简单的点击反馈
+        document.querySelectorAll('.demo-key').forEach(key => {
+            key.addEventListener('click', function() {
+                // 创建音频上下文进行简单反馈
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // 简单的音符频率
+                const notes = [261.63, 293.66, 329.63, 349.23, 392.00];
+                const noteIndex = Array.from(this.parentNode.children).indexOf(this);
+                
+                oscillator.frequency.setValueAtTime(notes[noteIndex], audioContext.currentTime);
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.3);
+                
+                // 视觉反馈
+                this.style.background = '#e0e0e0';
+                setTimeout(() => {
+                    this.style.background = 'white';
+                }, 150);
+            });
+        });
+    </script>
+</body>
 </html>
